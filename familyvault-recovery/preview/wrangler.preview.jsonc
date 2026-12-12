@@ -1,0 +1,20 @@
+{
+  "name": "familyvault-preview-local",
+  "compatibility_date": "2026-12-10",
+  "main": "familyvault-recovery/preview/worker.preview-placeholder.js",
+  "workers_dev": false,
+  "vars": {
+    "FAMILYVAULT_ENV": "preview",
+    "APP_ORIGIN": "https://familyvault-preview.invalid"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "familyvault-preview-local",
+      "database_id": "MUST_BE_A_NEW_NON_PRODUCTION_UUID"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

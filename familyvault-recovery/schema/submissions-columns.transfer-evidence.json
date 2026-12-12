@@ -1,0 +1,18 @@
+{
+  "table": "submissions",
+  "columns": [
+    "id",
+    "submitted_by",
+    "type",
+    "payload",
+    "rationale",
+    "evidence_status",
+    "status",
+    "created_at",
+    "reviewed_by",
+    "reviewed_at",
+    "review_note"
+  ],
+  "columnCount": 11,
+  "provenance": "Column list supplied in the Cloudflare transfer reconciliation message. The transferred migrations/0001_existing_schema.sql file itself is not present in this workspace; column types and constraints are not represented here."
+}

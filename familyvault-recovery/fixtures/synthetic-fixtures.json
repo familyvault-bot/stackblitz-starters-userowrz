@@ -1,0 +1,139 @@
+{
+  "users": [
+    {
+      "id": "test-admin-001",
+      "email": "admin@example.invalid",
+      "displayName": "Synthetic Admin",
+      "role": "admin",
+      "status": "approved"
+    },
+    {
+      "id": "test-member-001",
+      "email": "member@example.invalid",
+      "displayName": "Synthetic Member",
+      "role": "member",
+      "status": "approved"
+    },
+    {
+      "id": "test-member-002",
+      "email": "pending@example.invalid",
+      "displayName": "Synthetic Pending Member",
+      "role": "member",
+      "status": "pending"
+    }
+  ],
+  "people": [
+    {
+      "id": "test-person-001",
+      "data": {
+        "name": "Synthetic Approved Person",
+        "branch": "Synthetic Alpha",
+        "living": false,
+        "evidenceStatus": "verified dates/burial"
+      },
+      "visibility": "approved_family"
+    },
+    {
+      "id": "test-person-002",
+      "data": {
+        "name": "Synthetic Candidate Person",
+        "branch": "Synthetic Beta",
+        "living": false,
+        "evidenceStatus": "candidate/unverified"
+      },
+      "visibility": "restricted"
+    },
+    {
+      "id": "test-person-003",
+      "data": {
+        "name": "Synthetic Living Person",
+        "branch": "Synthetic Gamma",
+        "living": true,
+        "birth": "NOT_A_REAL_DATE",
+        "evidenceStatus": "family-provided"
+      },
+      "visibility": "restricted"
+    }
+  ],
+  "parentLinks": [
+    {
+      "parentId": "test-person-001",
+      "childId": "test-person-003",
+      "visibility": "approved_family",
+      "evidenceStatus": "family-provided"
+    },
+    {
+      "parentId": "test-person-002",
+      "childId": "test-person-001",
+      "visibility": "restricted",
+      "evidenceStatus": "candidate/unverified"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "test-submission-001",
+      "type": "add_person",
+      "status": "pending",
+      "evidenceStatus": "family-provided",
+      "payload": {
+        "id": "test-person-004",
+        "name": "Synthetic Pending Person"
+      }
+    },
+    {
+      "id": "test-submission-002",
+      "type": "add_parent_child",
+      "status": "approved",
+      "evidenceStatus": "publicly supported",
+      "payload": {
+        "parentId": "test-person-001",
+        "childId": "test-person-004"
+      }
+    },
+    {
+      "id": "test-submission-003",
+      "type": "update_person",
+      "status": "rejected",
+      "evidenceStatus": "collaborative-tree lead",
+      "payload": {
+        "id": "test-person-002",
+        "changes": {
+          "name": "Synthetic Rejected Change"
+        }
+      }
+    }
+  ],
+  "audit": [
+    {
+      "id": "test-audit-001",
+      "actor": "test-admin-001",
+      "action": "submit",
+      "type": "submission",
+      "target": "test-submission-001"
+    }
+  ],
+  "metadata": [
+    {
+      "key": "tree_version",
+      "value": "1"
+    },
+    {
+      "key": "familyvault_environment",
+      "value": "preview"
+    }
+  ],
+  "evidenceStatuses": [
+    "family-provided",
+    "candidate/unverified",
+    "unresolved",
+    "collaborative-tree lead",
+    "publicly supported",
+    "verified dates/burial",
+    "restricted"
+  ],
+  "visibilityStates": [
+    "approved_family",
+    "restricted",
+    "candidate"
+  ]
+}

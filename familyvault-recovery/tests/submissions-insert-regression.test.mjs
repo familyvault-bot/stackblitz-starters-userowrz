@@ -81,7 +81,7 @@ test("local preview correction preserves submission-column order", () => {
   assert.ok(source.includes(`.bind(${expectedBindOrder.join(",")})`));
 });
 
-test("preview Worker differs from canonical source only by the two intended arity corrections", () => {
+test("preview Worker differs from canonical source only by authorized local corrections", () => {
   const expected = preserved
     .replace(/\r\n/g, "\n")
     .replace(
@@ -91,6 +91,10 @@ test("preview Worker differs from canonical source only by the two intended arit
     .replace(
       "'pending',now(),null,null,null,null).run();",
       "'pending',now(),null,null,null).run();",
+    )
+    .replace(
+      "location.href='/api/export'",
+      "location.href='/api/admin/export'",
     );
   assert.equal(preview, expected);
 });

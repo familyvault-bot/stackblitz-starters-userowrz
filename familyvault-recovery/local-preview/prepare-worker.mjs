@@ -17,6 +17,8 @@ const oldInsert = "INSERT INTO submissions VALUES(?,?,?,?,?,?,?,?,?,?,?,?)";
 const correctedInsert = "INSERT INTO submissions VALUES(?,?,?,?,?,?,?,?,?,?,?)";
 const oldBind = "'pending',now(),null,null,null,null).run();";
 const correctedBind = "'pending',now(),null,null,null).run();";
+const oldExportNavigation = "location.href='/api/export'";
+const correctedExportNavigation = "location.href='/api/admin/export'";
 
 const source = fs.readFileSync(sourcePath);
 const sourceDigest = crypto.createHash("sha256").update(source).digest("hex");
@@ -38,9 +40,14 @@ const insertOccurrences = worker.split(oldInsert).length - 1;
 if (insertOccurrences !== 1) {
   throw new Error(`Expected exactly one original submissions insert, found ${insertOccurrences}`);
 }
+const exportOccurrences = worker.split(oldExportNavigation).length - 1;
+if (exportOccurrences !== 1) {
+  throw new Error(`Expected exactly one historical export navigation, found ${exportOccurrences}`);
+}
 
 worker = worker
   .replace(oldInsert, correctedInsert)
-  .replace(oldBind, correctedBind);
+  .replace(oldBind, correctedBind)
+  .replace(oldExportNavigation, correctedExportNavigation);
 fs.writeFileSync(outputPath, worker, { encoding: "utf8", flag: "w" });
-console.log("Prepared local preview Worker with submissions bind corrected to 11 values.");
+console.log("Prepared local preview Worker with submissions and export routes corrected.");
